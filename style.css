@@ -11,7 +11,6 @@
   --glow: #b9d5ff83;
   --lavender: #d2beff77;
   --sky: #a4e5ff6e;
-  --mist: 0.31;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 :root[data-theme='dark'] {
@@ -28,7 +27,6 @@
   --glow: #21478499;
   --lavender: #6039a078;
   --sky: #035f8366;
-  --mist: 0.22;
 }
 * {
   box-sizing: border-box;
@@ -53,7 +51,7 @@ body {
     color 0.28s,
     background-color 0.28s;
 }
-/* Keep the moving colour near the margins of the reading area. */
+/* Keep the ambient colour near the margins of the reading area. */
 body::before,
 body::after {
   content: '';
@@ -61,7 +59,7 @@ body::after {
   z-index: -2;
   inset: -10vh -8vw;
   pointer-events: none;
-  opacity: var(--mist);
+  opacity: 0.115;
 }
 body::before {
   background:
@@ -72,22 +70,6 @@ body::after {
   background:
     radial-gradient(ellipse 28% 34% at 7% 4%, var(--glow), transparent),
     radial-gradient(ellipse 32% 45% at 98% 91%, var(--glow), transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  body::before {
-    animation: drift 17s ease-in-out infinite alternate;
-  }
-  body::after {
-    animation: drift 23s ease-in-out -10s infinite alternate-reverse;
-  }
-}
-@keyframes drift {
-  from {
-    transform: translate3d(-2%, -4%, 0);
-  }
-  to {
-    transform: translate3d(4%, 6%, 0);
-  }
 }
 a,
 button {
@@ -364,7 +346,7 @@ nav.tracked::before {
 }
 #about {
   overflow: clip;
-  mask-image: linear-gradient(to bottom, black calc(100% - 30px), transparent);
+  mask-image: linear-gradient(transparent, black 32px, black calc(100% - 32px), transparent);
   isolation: isolate;
   position: relative;
 }
@@ -463,44 +445,27 @@ h1:lang(zh) {
   pointer-events: none;
 }
 /* The canvas is centered on the portrait, separate from its hover transform. */
-.art::before {
-  content: '';
-  position: absolute;
-  width: min(220%, 1030px);
-  aspect-ratio: 1.52;
-  background:
-    radial-gradient(ellipse 45% 40% at 63% 46%, var(--lavender), transparent),
-    radial-gradient(ellipse 37% 45% at 36% 48%, var(--sky), transparent),
-    radial-gradient(ellipse at center, var(--glow), transparent 66%);
-  z-index: -2;
-}
 .wave {
   position: absolute;
-  width: clamp(222%, 68vw, 1420px);
-  aspect-ratio: 5 / 3;
-  max-height: 680px;
+  width: max(880px, calc(100vw - 385px));
+  height: 620px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: -1;
-  transition: transform 1s var(--ease);
 }
-.wave canvas,
-.wave img {
-  position: absolute;
+.wave:not(.ready) {
+  background: radial-gradient(ellipse, var(--glow), transparent 65%);
+}
+.wave canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  inset: 0;
-}
-.wave img {
-  object-fit: contain;
-  opacity: 0.72;
-}
-.wave.ready img {
-  display: none;
-}
-[data-theme='dark'] .wave canvas {
-  opacity: 0.81;
+  mask-image: radial-gradient(
+    ellipse 132px 32px at 50% calc(50% + min(10.5vw, 131px) + 8px),
+    transparent 20%,
+    #000
+  );
 }
 .motto {
   --pen: #235ed2;
@@ -579,8 +544,8 @@ h1:lang(zh) {
   padding: 6px;
   background: #ffffffd9;
   box-shadow:
-    0 30px 60px -20px #23396e50,
-    0 4px 14px #26335b14;
+    0 24px 50px -20px #182b523b,
+    0 1px 10px #13172d15;
   border-radius: 27%;
   transition: transform 0.66s var(--ease);
 }
@@ -592,13 +557,13 @@ h1:lang(zh) {
 }
 [data-theme='dark'] .portrait {
   background: #ffffff42;
+  box-shadow:
+    0 24px 64px -18px #060915cc,
+    0 1px 18px #0a103444;
 }
 @media (hover: hover) {
   .art:has(.portrait:hover, .pets:hover) .portrait {
     transform: scale(1.035);
-  }
-  .art:has(.portrait:hover, .pets:hover) .wave {
-    transform: translate(-50%, -51%) rotate(-3deg);
   }
 }
 .heading,
@@ -870,7 +835,8 @@ html:has(dialog[open]) {
     width: 24vw;
   }
   .wave {
-    width: 246%;
+    width: 720px;
+    height: 520px;
   }
   .bar {
     grid-template-columns: auto 1fr auto;
@@ -883,8 +849,10 @@ html:has(dialog[open]) {
   .wave {
     mask-image: linear-gradient(
       to right,
-      transparent calc(50% - min(21vw, 310px)),
-      black calc(50% - min(14vw, 162px))
+      transparent calc(50% - min(20.3vw, 277px)),
+      black calc(50% - min(14vw, 175px)),
+      black 92%,
+      transparent
     );
   }
 }
@@ -926,10 +894,20 @@ html:has(dialog[open]) {
   .art {
     width: 100%;
   }
+  #about {
+    mask-image: none;
+  }
   .wave {
-    width: 174%;
-    aspect-ratio: 2.45;
-    mask-image: linear-gradient(to bottom, transparent, black 24% 76%, transparent);
+    width: 150vw;
+    height: clamp(242px, 61vw, 308px);
+    mask-image: linear-gradient(transparent, black 17%, black 80%, transparent);
+  }
+  .wave canvas {
+    mask-image: radial-gradient(
+      ellipse 97px 28px at 50% calc(50% + clamp(58px, 16vw, 82.5px) + 7px),
+      transparent 18%,
+      #000
+    );
   }
   .portrait {
     width: clamp(116px, 32vw, 165px);

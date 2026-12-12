@@ -8,7 +8,10 @@
   --soft: #f3f5f8;
   --pill: white;
   --accent: #2268f3;
-  --glow: #e2efffd9;
+  --glow: #b9d5ff83;
+  --lavender: #d2beff77;
+  --sky: #a4e5ff6e;
+  --mist: 0.31;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 :root[data-theme='dark'] {
@@ -22,7 +25,10 @@
   --soft: #1f222a;
   --pill: #343846;
   --accent: #72a8ff;
-  --glow: #21366099;
+  --glow: #21478499;
+  --lavender: #6039a078;
+  --sky: #035f8366;
+  --mist: 0.22;
 }
 * {
   box-sizing: border-box;
@@ -46,6 +52,42 @@ body {
   transition:
     color 0.28s,
     background-color 0.28s;
+}
+/* Keep the moving colour near the margins of the reading area. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -2;
+  inset: -10vh -8vw;
+  pointer-events: none;
+  opacity: var(--mist);
+}
+body::before {
+  background:
+    radial-gradient(ellipse 37% 56% at 94% 12%, var(--lavender), transparent),
+    radial-gradient(ellipse 29% 48% at 3% 75%, var(--sky), transparent);
+}
+body::after {
+  background:
+    radial-gradient(ellipse 28% 34% at 7% 4%, var(--glow), transparent),
+    radial-gradient(ellipse 32% 45% at 98% 91%, var(--glow), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: drift 17s ease-in-out infinite alternate;
+  }
+  body::after {
+    animation: drift 23s ease-in-out -10s infinite alternate-reverse;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-2%, -4%, 0);
+  }
+  to {
+    transform: translate3d(4%, 6%, 0);
+  }
 }
 a,
 button {
@@ -134,7 +176,6 @@ nav,
 .links,
 .meta,
 footer,
-aside,
 .switch {
   display: flex;
   align-items: center;
@@ -323,6 +364,7 @@ nav.tracked::before {
 }
 #about {
   overflow: clip;
+  mask-image: linear-gradient(to bottom, black calc(100% - 30px), transparent);
   isolation: isolate;
   position: relative;
 }
@@ -330,7 +372,7 @@ nav.tracked::before {
   display: grid;
   grid-template-columns: 60% 40%;
   align-items: center;
-  padding-block: clamp(56px, 5.5vw, 86px) clamp(66px, 6.3vw, 98px);
+  padding-block: clamp(44px, 4.25vw, 72px) clamp(36px, 3.4vw, 58px);
 }
 .bio {
   position: relative;
@@ -351,14 +393,6 @@ h1 {
 .name {
   white-space: nowrap;
 }
-.accent {
-  color: var(--accent);
-}
-.accent:lang(zh) {
-  display: inline-block;
-  width: 0.55em;
-}
-
 h1:lang(zh) {
   letter-spacing: 0.01em;
   font-size: clamp(48px, 4.8vw, 64px);
@@ -366,10 +400,17 @@ h1:lang(zh) {
 .bio p {
   font-size: clamp(17px, 1.36vw, 19px);
   line-height: 1.6;
-  max-width: 565px;
+  max-width: min(96%, 602px);
   color: var(--text);
   letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.bio p:lang(zh) {
   text-wrap: balance;
+}
+.bio p a:lang(zh),
+.bio p strong {
+  white-space: nowrap;
 }
 .bio p + p {
   margin-top: 10px;
@@ -389,7 +430,7 @@ h1:lang(zh) {
 }
 .actions {
   gap: 25px;
-  margin-top: 29px;
+  margin-top: 23px;
 }
 .actions a,
 .links a {
@@ -421,24 +462,69 @@ h1:lang(zh) {
   min-width: 0;
   pointer-events: none;
 }
-.art:before {
+/* The canvas is centered on the portrait, separate from its hover transform. */
+.art::before {
   content: '';
   position: absolute;
-  inset: -55% -57%;
-  background: radial-gradient(ellipse, var(--glow), transparent 68%);
+  width: min(220%, 1030px);
+  aspect-ratio: 1.52;
+  background:
+    radial-gradient(ellipse 45% 40% at 63% 46%, var(--lavender), transparent),
+    radial-gradient(ellipse 37% 45% at 36% 48%, var(--sky), transparent),
+    radial-gradient(ellipse at center, var(--glow), transparent 66%);
   z-index: -2;
 }
 .wave {
   position: absolute;
-  width: 205%;
-  height: auto;
-  left: -33%;
-  top: 54%;
-  transform: translateY(-50%);
-  stroke-width: 1;
-  opacity: 0.7;
+  width: clamp(222%, 68vw, 1420px);
+  aspect-ratio: 5 / 3;
+  max-height: 680px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: -1;
   transition: transform 1s var(--ease);
+}
+.wave canvas,
+.wave img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.wave img {
+  object-fit: contain;
+  opacity: 0.72;
+}
+.wave.ready img {
+  display: none;
+}
+[data-theme='dark'] .wave canvas {
+  opacity: 0.81;
+}
+.motto {
+  margin-block: 0 clamp(36px, 3.6vw, 60px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  color: var(--text);
+  font:
+    italic clamp(18px, 1.55vw, 23px) / 1.5 Georgia,
+    'Times New Roman',
+    serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.motto::before,
+.motto::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--blue) 25%, var(--line)));
+}
+.motto::after {
+  transform: rotate(180deg);
 }
 .portrait {
   pointer-events: auto;
@@ -466,7 +552,7 @@ h1:lang(zh) {
     transform: rotate(0) scale(1.035);
   }
   .art:has(.portrait:hover) .wave {
-    transform: translateY(-53%) rotate(-4deg);
+    transform: translate(-50%, -51%) rotate(-3deg);
   }
 }
 .heading,
@@ -604,9 +690,14 @@ h3 {
   text-underline-offset: 5px;
 }
 .papers.grid {
+  border-bottom: 1px solid var(--line);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0 44px;
+}
+.grid article:last-child,
+.grid article:nth-last-child(2):nth-child(odd) {
+  border-bottom: none;
 }
 .grid article {
   display: flex;
@@ -656,8 +747,7 @@ h3 {
   font-size: 19px;
   margin-bottom: 5px;
 }
-:is(#research, #education) p,
-aside {
+:is(#research, #education) p {
   color: var(--text);
 }
 .location,
@@ -665,21 +755,12 @@ footer {
   font-size: 14px;
   color: var(--muted);
 }
-aside,
 footer {
   justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
 }
-aside {
-  padding: 54px 0;
-}
-aside a {
-  color: var(--blue);
-  overflow-wrap: anywhere;
-}
 footer {
-  border-top: 1px solid var(--line);
   padding: 24px 0 36px;
 }
 dialog {
@@ -743,8 +824,7 @@ html:has(dialog[open]) {
     width: 24vw;
   }
   .wave {
-    width: 214%;
-    left: -34%;
+    width: 246%;
   }
   .bar {
     grid-template-columns: auto 1fr auto;
@@ -755,7 +835,11 @@ html:has(dialog[open]) {
 }
 @media (min-width: 741px) {
   .wave {
-    mask-image: linear-gradient(to right, transparent 14%, black 33%);
+    mask-image: linear-gradient(
+      to right,
+      transparent calc(50% - min(21vw, 310px)),
+      black calc(50% - min(14vw, 162px))
+    );
   }
 }
 @media (max-width: 740px) {
@@ -790,16 +874,16 @@ html:has(dialog[open]) {
     display: flex;
     flex-direction: column-reverse;
     gap: 25px;
-    padding: 35px 0 44px;
+    padding: 35px 0 30px;
     text-align: center;
   }
   .art {
     width: 100%;
   }
   .wave {
-    left: -24%;
-    width: 150%;
-    top: 49%;
+    width: 174%;
+    aspect-ratio: 2.45;
+    mask-image: linear-gradient(to bottom, transparent, black 24% 76%, transparent);
   }
   .portrait {
     width: clamp(116px, 32vw, 165px);
@@ -813,6 +897,8 @@ html:has(dialog[open]) {
   .bio p {
     font-size: 15px;
     line-height: 1.55;
+    max-width: 550px;
+    margin-inline: auto;
     text-wrap: balance;
   }
   .actions {
@@ -834,6 +920,9 @@ html:has(dialog[open]) {
   }
   h2 {
     font-size: 27px;
+  }
+  .grid article:nth-last-child(2):nth-child(odd) {
+    border-bottom: 1px solid var(--line);
   }
   .papers.grid {
     display: block;
@@ -867,8 +956,7 @@ html:has(dialog[open]) {
   #publications {
     margin-top: 44px;
   }
-  :is(#research, #education) p,
-  aside {
+  :is(#research, #education) p {
     font-size: 15px;
   }
   .research-row,
@@ -889,8 +977,9 @@ html:has(dialog[open]) {
     width: 28px;
     height: 28px;
   }
-  aside {
-    padding: 36px 0;
+  .motto {
+    font-size: clamp(15px, 4.25vw, 18px);
+    margin-bottom: 32px;
   }
   footer {
     font-size: 12px;

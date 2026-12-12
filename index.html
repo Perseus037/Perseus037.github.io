@@ -21,8 +21,8 @@
           localStorage.getItem('homepage-theme') === 'dark' ? 'dark' : 'light';
       } catch {}
     </script>
-    <link rel="stylesheet" href="./style.css?v=wave1" />
-    <script src="./script.js?v=wave1" defer></script>
+    <link rel="stylesheet" href="./style.css?v=silk1" />
+    <script src="./script.js?v=silk1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main" data-en="Skip to content" data-zh="跳转到正文">Skip to content</a>
@@ -64,31 +64,42 @@
           <div class="bio">
             <h1>
               <span class="greeting" data-en="Hi, I’m" data-zh="你好，我是">Hi, I’m</span>
-              <span class="name"
-                ><span data-en="Zhicheng Zheng" data-zh="郑治成">Zhicheng Zheng</span
-                ><span class="accent" data-en="!" data-zh="！">!</span></span
-              >
+              <span class="name" data-en="Zhicheng Zheng" data-zh="郑治成">Zhicheng Zheng</span>
             </h1>
             <p>
-              <span data-en="I’m an MPhil student in Artificial Intelligence at " data-zh="我在"
-                >I’m an MPhil student in Artificial Intelligence at </span
-              ><a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener"
-                ><span data-en="HKUST(GZ)" data-zh="香港科技大学（广州）">HKUST(GZ)</span></a
-              ><span data-en=", advised by Prof. " data-zh="攻读人工智能研究型硕士学位，导师是"
-                >, advised by Prof. </span
-              ><strong><span data-en="Tianxiang Zhao" data-zh="赵天翔">Tianxiang Zhao</span></strong
-              ><span data-en="." data-zh="教授。">.</span>
+              <span data-en="I’m an MPhil student in " data-zh="我是一名">I’m an MPhil student in </span
+              ><strong data-en="Artificial Intelligence" data-zh="人工智能">Artificial Intelligence</strong
+              ><span data-en=" at the " data-zh="专业的研究型硕士，目前就读于"> at the </span
+              ><a
+                href="https://www.hkust-gz.edu.cn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-en="Hong Kong University of Science and Technology (Guangzhou)"
+                data-zh="香港科技大学（广州）"
+                >Hong Kong University of Science and Technology (Guangzhou)</a
+              ><span data-en="," data-zh="。">,</span
+              ><span data-en=" where I’m fortunate to be advised by Prof. " data-zh="我很荣幸能在">
+                where I’m fortunate to be advised by Prof. </span
+              ><strong data-en="Tianxiang Zhao" data-zh="赵天翔">Tianxiang Zhao</strong
+              ><span data-en="." data-zh="老师的指导下学习与研究。">.</span>
             </p>
             <p
-              data-en="I study how AI agents use memory, how language models generate text efficiently, and how multimodal models use visual evidence."
-              data-zh="我关注智能体如何使用记忆、语言模型如何高效生成文本，以及多模态模型如何利用视觉证据。"
+              data-en="My research focuses on Agentic AI, Large Language Models, and Multimodal Large Language Models."
+              data-zh="我目前主要研究 AI 智能体、大语言模型和多模态大模型。"
             >
-              I study how AI agents use memory, how language models generate text efficiently, and how
-              multimodal models use visual evidence.
+              My research focuses on Agentic AI, Large Language Models, and Multimodal Large Language Models.
+            </p>
+            <p
+              data-en="I'm always happy to exchange ideas and connect with potential coauthors. Feel free to get in touch."
+              data-zh="如果你也对这些方向感兴趣，欢迎找我聊聊，也期待有机会可以一起合作。"
+            >
+              I'm always happy to exchange ideas and connect with potential coauthors. Feel free to get in
+              touch.
             </p>
             <div class="actions">
               <a href="mailto:zzheng186@connect.hkust-gz.edu.cn"
-                ><svg aria-hidden="true"><use href="#icon-mail" /></svg><span data-en="Email" data-zh="电子邮箱">Email</span></a
+                ><svg aria-hidden="true"><use href="#icon-mail" /></svg
+                ><span data-en="Email" data-zh="电子邮箱">Email</span></a
               ><a
                 href="https://scholar.google.com/citations?user=KcroawMAAAAJ"
                 target="_blank"
@@ -101,7 +112,10 @@
             </div>
           </div>
           <div class="art">
-            <img class="wave" src="./wave.svg" width="1190" height="530" alt="" aria-hidden="true" />
+            <div class="wave" aria-hidden="true">
+              <img src="./wave.svg" width="1190" height="530" alt="" />
+              <canvas></canvas>
+            </div>
             <div class="portrait">
               <img
                 fetchpriority="high"
@@ -114,6 +128,7 @@
           </div>
         </div>
       </section>
+      <p class="motto wrap" lang="en"><em>“Code is cheap. Show me the prompt.”</em></p>
       <section id="research" class="wrap">
         <div class="section-heading">
           <h2 data-en="Research interests" data-zh="研究兴趣">Research interests</h2>
@@ -378,10 +393,6 @@
           </article>
         </div>
       </section>
-      <aside class="wrap">
-        <em>“Code is cheap. Show me the prompt.”</em
-        ><a href="mailto:zzheng186@connect.hkust-gz.edu.cn">zzheng186@connect.hkust-gz.edu.cn</a>
-      </aside>
     </main>
     <footer class="wrap">
       <span

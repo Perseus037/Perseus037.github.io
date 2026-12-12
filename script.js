@@ -69,18 +69,53 @@ function setLanguage(next) {
 }
 try { if (localStorage.getItem('homepage-language') === 'zh') setLanguage('zh'); } catch {}
 languageButton.addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));
-const links = [...document.querySelectorAll('nav a')];
-const sections = [...document.querySelectorAll('main > section')];
+const nav = document.querySelector('.masthead nav');
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(link => document.querySelector(link.hash));
+let activeIndex = -1;
 let scheduled = false;
+
 function updateNavigation() {
-  const current = [...sections].reverse().find(section => section.getBoundingClientRect().top <= 160) || sections[0];
-  links.forEach(link => {
-    const active = link.hash === '#' + current.id;
-    link.classList.toggle('active', active);
-    if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
-  });
   scheduled = false;
+  let index = sections.length - 1;
+  while (index > 0 && sections[index].getBoundingClientRect().top > 160) index--;
+  // The final section may be too short to reach the usual activation line.
+  const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  if (atBottom && (location.hash !== links[index].hash || sections[index].getBoundingClientRect().top < 0)) {
+    index = sections.length - 1;
+  }
+
+  if (index === activeIndex) return;
+  activeIndex = index;
+  links.forEach((link, i) => {
+    link.classList.toggle('active', i === index);
+    if (i === index) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  positionIndicator();
 }
-window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateNavigation); } }, {passive:true});
+
+function positionIndicator() {
+  const rect = links[activeIndex].getBoundingClientRect();
+  const x = rect.left - nav.getBoundingClientRect().left;
+  nav.style.setProperty('--indicator-x', x + 'px');
+  nav.style.setProperty('--indicator-width', rect.width + 'px');
+}
+
+function scheduleNavigation() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(updateNavigation);
+}
 updateNavigation();
+nav.classList.add('tracked');
+window.addEventListener('scroll', scheduleNavigation, { passive: true });
+window.addEventListener('hashchange', scheduleNavigation);
+window.addEventListener('resize', scheduleNavigation);
+// Re-measure when names, font metrics or mobile spacing change.
+const navigationResize = new ResizeObserver(() => {
+  updateNavigation();
+  positionIndicator();
+});
+[nav, ...links].forEach(element => navigationResize.observe(element));
 document.getElementById('year').textContent = new Date().getFullYear();

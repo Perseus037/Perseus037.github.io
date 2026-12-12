@@ -505,50 +505,16 @@ h1:lang(zh) {
 .motto {
   --pen: #235ed2;
   --violet: #7849c7;
-  --thread: #547fd7;
+  margin-block: 0 clamp(32px, 3.6vw, 60px);
   color: var(--ink);
-  margin-block: 0 clamp(40px, 4vw, 62px);
   text-align: center;
-  font:
-    clamp(29px, 2.65vw, 40px) / 1.26 Georgia,
-    'Times New Roman',
-    serif;
-  letter-spacing: -0.022em;
+  font: italic clamp(16px, 5vw, 29px) / 1.4 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 [data-theme='dark'] .motto {
   --pen: #8bc5ff;
   --violet: #c3a4ff;
-  --thread: #94b7ff;
-}
-.motto-lead {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(14px, 1.5vw, 22px);
-  margin: 0 auto 0.22em;
-  max-width: 670px;
-  font-size: 0.63em;
-  letter-spacing: 0;
-  color: var(--text);
-}
-.motto-lead::before,
-.motto-lead::after {
-  content: '';
-  flex: 1;
-  height: 34px;
-
-  opacity: 0.55;
-  --line-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 13C90 43 104 -1 168 12S242 26 299 17 M0 15C90 38 104 3 168 14S242 23 299 17 M0 17C90 33 104 7 168 16S242 20 299 17 M0 19C90 28 104 11 168 18S242 17 299 17 M0 21C90 23 104 15 168 20S242 14 299 17'/%3E%3C/svg%3E")
-    center/100% 100% no-repeat;
-  -webkit-mask: var(--line-art);
-  mask: var(--line-art);
-  background: linear-gradient(to right, transparent, var(--thread) 90%);
-}
-.motto-lead::after {
-  transform: scaleX(-1);
-}
-.motto em {
-  display: block;
 }
 .motto-key {
   display: inline-block;
@@ -560,14 +526,6 @@ h1:lang(zh) {
     background: linear-gradient(110deg, var(--pen), var(--violet));
     background-clip: text;
     -webkit-text-fill-color: transparent;
-  }
-}
-@supports not (
-  (-webkit-mask-image: linear-gradient(black, transparent)) or (mask-image: linear-gradient(black, transparent))
-) {
-  .motto .motto-lead::before,
-  .motto .motto-lead::after {
-    height: 1px;
   }
 }
 @media (forced-colors: active) {
@@ -1025,18 +983,6 @@ html:has(dialog[open]) {
   .research-icon svg {
     width: 28px;
     height: 28px;
-  }
-  .motto {
-    font-size: clamp(25px, 7.1vw, 32px);
-    margin-bottom: 38px;
-  }
-  .motto-lead {
-    font-size: 0.68em;
-    margin-bottom: 0;
-  }
-  .motto-lead::before,
-  .motto-lead::after {
-    height: 26px;
   }
   footer {
     font-size: 12px;

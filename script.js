@@ -104,6 +104,8 @@ try {
   if (localStorage.getItem('homepage-language') === 'zh') setLanguage('zh');
 } catch {}
 languageButton.addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const ambientPan = document.querySelector('.ambient-pan');
 const nav = document.querySelector('.masthead nav');
 const links = [...nav.querySelectorAll('a')];
 const sections = links.map((link) => document.querySelector(link.hash));
@@ -115,7 +117,10 @@ function updateNavigation() {
   let index = sections.length - 1;
   while (index > 0 && sections[index].getBoundingClientRect().top > 160) index--;
   // The final section may be too short to reach the usual activation line.
-  const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const scrollRange = document.documentElement.scrollHeight - innerHeight;
+  const atBottom = scrollY > 0 && scrollY >= scrollRange - 1;
+  const progress = scrollRange > 0 ? Math.min(1, Math.max(0, scrollY / scrollRange)) : 0;
+  ambientPan.style.transform = reducedMotion.matches ? 'none' : `translate3d(0, ${4.7 - 9.4 * progress}%, 0)`;
   if (atBottom && (location.hash !== links[index].hash || sections[index].getBoundingClientRect().top < 0)) {
     index = sections.length - 1;
   }
@@ -146,6 +151,7 @@ nav.classList.add('tracked');
 window.addEventListener('scroll', scheduleNavigation, { passive: true });
 window.addEventListener('hashchange', scheduleNavigation);
 window.addEventListener('resize', scheduleNavigation);
+reducedMotion.addEventListener('change', scheduleNavigation);
 // Re-measure when names, font metrics or mobile spacing change.
 const navigationResize = new ResizeObserver(() => {
   positionIndicator();
@@ -154,7 +160,6 @@ const navigationResize = new ResizeObserver(() => {
 [nav, ...links].forEach((element) => navigationResize.observe(element));
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const dialog = document.querySelector('dialog');
 const enlargement = dialog.querySelector('img');
 

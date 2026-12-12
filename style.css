@@ -552,7 +552,6 @@ h1:lang(zh) {
 }
 .motto-key {
   display: inline-block;
-  position: relative;
   color: var(--pen);
   padding-right: 0.04em;
 }
@@ -561,29 +560,6 @@ h1:lang(zh) {
     background: linear-gradient(110deg, var(--pen), var(--violet));
     background-clip: text;
     -webkit-text-fill-color: transparent;
-  }
-}
-.motto-key svg {
-  position: absolute;
-  top: 100%;
-  left: -1%;
-  width: 106%;
-  height: 0.35em;
-  color: var(--thread);
-  fill: currentColor;
-  stroke: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .motto-key svg {
-    animation: sign 900ms 380ms cubic-bezier(0.3, 0.65, 0.2, 1) backwards;
-  }
-  @keyframes sign {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
   }
 }
 @supports not (

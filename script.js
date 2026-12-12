@@ -324,3 +324,23 @@ function startWaves() {
   dialog.addEventListener('toggle', sync);
 }
 startWaves();
+
+// The sandboxed companion frame only needs two public presentation preferences.
+const pets = document.querySelector('.pets');
+function syncPetAppearance() {
+  pets.title = language === 'zh' ? '像素伙伴 · 小龙、小蟹和紫猫' : 'Pixel pets · Dragon, Clawd and Cat';
+  pets.contentWindow?.postMessage(
+    {
+      type: 'appearance',
+      zh: language === 'zh',
+      dark: document.documentElement.dataset.theme === 'dark',
+    },
+    '*',
+  );
+}
+pets.addEventListener('load', syncPetAppearance);
+new MutationObserver(syncPetAppearance).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['lang', 'data-theme'],
+});
+syncPetAppearance();

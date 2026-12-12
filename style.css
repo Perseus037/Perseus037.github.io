@@ -533,6 +533,46 @@ h1:lang(zh) {
     -webkit-text-fill-color: currentColor;
   }
 }
+/* The transparent stage includes room above the sprites for jumps and stacks. */
+.pets {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform-origin: center bottom;
+  transform: translateX(-50%);
+  border: 0;
+  pointer-events: auto;
+  z-index: 1;
+  color-scheme: normal;
+}
+.pet-credit {
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .pets {
+    transform: translateX(-50%) scale(0.87);
+  }
+}
+@media (max-width: 740px) {
+  .pets {
+    bottom: -29px;
+    transform: translateX(-50%) scale(0.78);
+  }
+  .wrap.intro {
+    gap: 48px;
+  }
+  footer.wrap {
+    gap: 9px 4px;
+  }
+  .pet-credit {
+    font-size: 11px;
+  }
+}
+@media (max-width: 385px) {
+  footer.wrap {font-size: 11px}
+  footer a[href="#about"] {font-size: 0; width: 28px; text-align: center}
+  footer a[href="#about"]::after {content: '↑'; font-size: 17px}
+}
 .portrait {
   pointer-events: auto;
   width: min(21vw, 262px);
@@ -542,7 +582,6 @@ h1:lang(zh) {
     0 30px 60px -20px #23396e50,
     0 4px 14px #26335b14;
   border-radius: 27%;
-  transform: rotate(5deg);
   transition: transform 0.66s var(--ease);
 }
 .portrait img {
@@ -555,10 +594,10 @@ h1:lang(zh) {
   background: #ffffff42;
 }
 @media (hover: hover) {
-  .portrait:hover {
-    transform: rotate(0) scale(1.035);
+  .art:has(.portrait:hover, .pets:hover) .portrait {
+    transform: scale(1.035);
   }
-  .art:has(.portrait:hover) .wave {
+  .art:has(.portrait:hover, .pets:hover) .wave {
     transform: translate(-50%, -51%) rotate(-3deg);
   }
 }
